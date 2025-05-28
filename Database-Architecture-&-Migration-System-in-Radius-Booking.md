@@ -18,7 +18,7 @@ Build a scalable, maintainable, and testable database system for the Radius Book
 
 ```
 radius-booking/
-├── src/
+├── app/
 │   ├── Database/
 │   │   ├── Migrations/
 │   │   │   ├── CreateAppointmentsTable.php
