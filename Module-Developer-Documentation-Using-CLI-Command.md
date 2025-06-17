@@ -235,3 +235,51 @@ graph TD
 - Always use Service layer for logic (don’t talk to repo from controller directly).
 - Use `LocationResource` for output formatting.
 - Register your API routes in a centralized registrar or `RouteServiceProvider`.
+
+
+## Usage Examples and Bootstrap Code
+
+Replace your original WP-CLI command registration code with this:
+
+### Basic Usage
+
+```php
+if ( defined( 'WP_CLI' ) && WP_CLI ) {
+    $command_registry = new \RadiusTheme\RadiusBooking\Core\CommandRegistry();
+    $command_registry->init();
+}
+```
+### Advanced Usage with Custom Commands
+
+```
+if ( defined( 'WP_CLI' ) && WP_CLI ) {
+    $command_registry = new \RadiusTheme\RadiusBooking\Core\CommandRegistry();
+    
+    // Add custom commands
+    $command_registry
+        ->addCommand('make:helper', 'MakeHelperCommand')
+        ->addCommand('make:seeder', 'MakeSeederCommand')
+        ->removeCommand('delete:table') // Remove unwanted command
+        ->init();
+    
+    // Debug: Show registered commands
+    if ( WP_DEBUG ) {
+        WP_CLI::debug( 'Registered ' . $command_registry->getCommandCount() . ' commands' );
+    }
+}
+
+```
+
+### Integration with Dependency Injection Container
+
+```
+// In your service provider or bootstrap file
+$container->singleton('command.registry', function() {
+    return new \RadiusTheme\RadiusBooking\Core\CommandRegistry();
+});
+
+// Later in your code
+$registry = $container->get('command.registry');
+$registry->addCommand('custom:command', 'CustomCommand')->init();
+
+```
