@@ -24,7 +24,7 @@ includes/
 │   └── Api/
 │       └── LocationController.php
 │
-├── Database/
+├── Databases/
 │   └── Table/
 │       └── LocationsTable.php
 ```
